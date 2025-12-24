@@ -1,0 +1,153 @@
+# Swell VR 项目 Cursor 规则
+
+## 语言和交流
+
+- 始终使用中文进行回答和交流
+- 代码注释使用中文，但变量名、函数名使用英文
+- Git commit message 的类型使用英文，描述使用中文
+
+## Git Commit 规则
+
+- **遵循 Conventional Commits 规范，类型使用英文，描述使用中文**
+- 格式：`<type>(<scope>): <中文描述>`
+- 类型（type）：
+  - `feat`: 新功能
+  - `fix`: Bug 修复
+  - `docs`: 文档更新
+  - `style`: 代码格式化，不影响代码逻辑
+  - `refactor`: 代码重构，既不修复 bug 也不添加功能
+  - `perf`: 性能优化
+  - `test`: 测试相关
+  - `build`: 构建系统或外部依赖变更
+  - `ci`: CI/CD 配置修改
+  - `chore`: 其他修改（配置文件、工具等）
+  - `revert`: 代码回滚
+- 示例：
+  - `feat(vr-core): 添加手势识别功能`
+  - `fix(3DMap): 修复地图边界计算错误`
+  - `perf(threejs-demo): 优化场景渲染性能`
+  - `docs(readme): 更新安装说明`
+  - `chore(deps): 升级依赖版本`
+
+## 代码风格
+
+- 不要关注格式化问题，除非明确要求修复格式化
+- 格式化由 Prettier 自动处理
+- 遵循项目已有的 ESLint 配置
+- 不要删除代码中未被要求修改的注释
+
+## TypeScript/JavaScript 规则
+
+- **禁止使用嵌套的三元表达式**
+- 多层条件判断使用 if-else 或策略模式实现
+- 优先使用 TypeScript，充分利用类型系统
+- 使用严格的类型检查，避免使用 `any`
+- 函数参数和返回值必须有明确的类型注解
+- 使用可选链 `?.` 和空值合并 `??` 操作符
+- 使用 const 声明不可变变量，let 声明可变变量，避免使用 var
+
+### 禁止的写法示例
+
+```javascript
+// ❌ 禁止：嵌套三元表达式
+const result = condition1 ? value1 : condition2 ? value2 : condition3 ? value3 : value4;
+
+// ✅ 推荐：使用 if-else
+let result;
+if (condition1) {
+  result = value1;
+} else if (condition2) {
+  result = value2;
+} else if (condition3) {
+  result = value3;
+} else {
+  result = value4;
+}
+
+// ✅ 或使用策略模式
+const strategies = {
+  condition1: () => value1,
+  condition2: () => value2,
+  condition3: () => value3,
+  default: () => value4
+};
+```
+
+## Three.js 开发规则
+
+- 注意内存管理，及时释放不再使用的几何体、材质、纹理
+- 使用 `dispose()` 方法释放资源
+- 合理使用 `BufferGeometry` 而不是 `Geometry`
+- 优化场景性能：
+  - 使用 LOD (Level of Detail)
+  - 合并静态几何体
+  - 使用 InstancedMesh 渲染大量重复对象
+  - 合理设置相机的 near 和 far 参数
+- 使用 `requestAnimationFrame` 而不是 `setInterval` 进行动画循环
+- 避免在每帧中创建新对象，复用对象
+
+## VR 开发规则
+
+- 测试 VR 功能时考虑多种设备（Quest, Vive, Pico 等）
+- 注意 VR 性能优化，保持稳定的帧率（90fps 或更高）
+- 使用 WebXR API 标准
+- 处理用户的舒适度问题，避免引起晕动症
+- 提供合适的控制器交互反馈
+
+## Monorepo 规则
+
+- 这是一个 pnpm workspace 管理的 monorepo 项目
+- 包结构：
+  - `packages/vr-core`: 核心 VR 功能
+  - `packages/vr`: VR 应用
+  - `packages/threejs-demo`: Three.js 示例
+  - `packages/3DEarth`: 3D 地球
+  - `packages/3DMap`: 3D 地图
+  - `packages/vr-docs`: 文档
+- 修改代码时注意包之间的依赖关系
+- 共享的工具函数应放在 `vr-core` 包中
+- 使用 workspace: 协议引用本地包
+
+## 调试规则
+
+- 当需要添加 console 进行问题追踪时，统一使用标识前缀
+- 格式：`console.log('[DEBUG-SWELL]', ...)`
+- 便于在控制台中搜索和过滤
+
+## 工作流程
+
+- 修改完代码后直接输出修改总结
+- **不要主动创建测试用例或文档，除非明确要求**
+- 不要创建验证脚本，除非被要求
+- 专注于实现功能本身
+
+## 性能考虑
+
+- Three.js 场景优化是首要任务
+- 注意 WebGL 渲染性能
+- 合理使用 Web Workers 处理复杂计算
+- 图片和模型资源要进行压缩优化
+- 使用懒加载策略加载大型资源
+
+## 依赖管理
+
+- 使用 pnpm 进行包管理
+- Node.js 版本要求：>= 20.17.0
+- 添加新依赖时使用最新稳定版本
+- 共享依赖声明在根 package.json
+
+## 代码审查要点
+
+1. 是否有内存泄漏（特别是 Three.js 资源）
+2. 是否遵循了禁止嵌套三元表达式的规则
+3. TypeScript 类型是否完整
+4. 是否有合适的错误处理
+5. 性能关键代码是否经过优化
+6. VR 交互是否符合用户体验标准
+
+## 特殊注意
+
+- 本项目使用 Husky 和 Commitlint 进行 Git 提交检查
+- 提交前会自动运行 Prettier 格式化
+- 确保提交信息符合规范
+- 使用 Changesets 管理版本和发布

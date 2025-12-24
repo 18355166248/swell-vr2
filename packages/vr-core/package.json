@@ -1,0 +1,33 @@
+{
+  "name": "@swellvr/vr-core",
+  "version": "1.0.1",
+  "description": "",
+  "private": true,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "unbuild",
+    "build:watch": "pnpm build --stub"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "rimraf": "^5.0.1",
+    "unbuild": "^2.0.0",
+    "vite": "^4.4.9",
+    "vite-plugin-dts": "^3.6.3",
+    "vitest": "^0.34.4"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "swell-vr",
+  "version": "1.2.6",
+  "description": "",
+  "private": false,
+  "main": "dist/swell-vr.js",
+  "module": "dist/swell-vr.mjs",
+  "typings": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "pnpm type-check && esno ./scripts/build.ts",
+    "build:watch": "cross-env WATCH=true pnpm build",
+    "type-check": "tsc -noEmit",
+    "release": "standard-version"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@swellvr/vr-core": "workspace:^",
+    "esno": "^0.17.0",
+    "vite": "^4.4.9"
+  },
+  "dependencies": {
+    "@tweenjs/tween.js": "^21.0.0",
+    "eventemitter3": "^5.0.1"
+  }
+}
